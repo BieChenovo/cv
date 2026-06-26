@@ -58,7 +58,7 @@
 
 \newcommand{\resumeSubheading}[4]{
   \vspace{-2pt}\item
-    \begin{tabular*}{0.97\textwidth}[t]{p{0.70\textwidth}@{\extracolsep{\fill}}r}
+    \begin{tabular*}{0.97\textwidth}[t]{>{\raggedright\arraybackslash}p{0.70\textwidth}@{\extracolsep{\fill}}r}
       \textbf{#1} & #2 \\
       \textit{\small#3} & \textit{\small #4} \\
     \end{tabular*}\vspace{-7pt}
@@ -97,8 +97,8 @@
 \section{Education}
   \resumeSubHeadingListStart
     \resumeSubheading
-      {Tongji University}{Sept. 2022 --- Present}
-      {B.Eng. in Automation \textnormal{| Expected Jun. 2026 | GPA: 4.34/5, Weighted Score: 88.6/100}}{Shanghai, China}
+      {Tongji University}{Sept. 2022 --- Jun. 2026}
+      {B.Eng. in Automation \textnormal{| GPA: 4.34/5, Weighted Score: 88.4/100}}{Shanghai, China}
   \resumeSubHeadingListEnd
 
 
@@ -119,37 +119,31 @@
   \resumeSubHeadingListStart
 
     \resumeSubheading
-      {Context-Aware Deep Reinforcement Learning for Autonomous Mapless Navigation}{Dec. 2025 --- Present}
+      {Context-Aware DRL for Mapless Navigation with Temporal Memory and Curiosity}{Dec. 2025 --- Present}
       {Undergraduate Thesis, Tongji University $\cdot$ Advisor: Prof. Chao Huang}{Independent Researcher}
       \resumeItemListStart
-        \resumeItem{Adapted a context-aware DRL framework (CoRL 2023) by customizing the Soft Actor-Critic (SAC) algorithm in PyTorch.}
-        \resumeItem{Optimized an attention-based encoder-decoder policy network to process viewpoint graphs, improving global planning efficiency in mapless environments.}
-        \resumeItem{Validated the navigation policy in Gazebo simulations to evaluate its robustness against physical constraints and sensor dynamics.}
+        \resumeItem{Built upon CoRL 2023's GAT-based encoder-decoder framework with a pointer network for viewpoint graph navigation; identified its limitations under partial observability and sparse rewards in unknown environments.}
+        \resumeItem{Introduced GraphLSTM to capture temporal dependencies across graph states, enabling the agent to maintain episodic memory under partial observability and improve long-horizon planning consistency.}
+        \resumeItem{Extended SAC with an Intrinsic Curiosity Module (ICM), using forward-dynamics prediction error as intrinsic reward to drive exploration and mitigate slow convergence under sparse rewards.}
+        \resumeItem{Ran ablation studies across Maze/Corridor/Office/Dynamic environments in ROS/Gazebo; the full model (GAT+LSTM+ICM) reached an average Success Rate of 0.84 and SPL of 0.66, outperforming the CoRL 2023 baseline and all single-module variants.}
       \resumeItemListEnd
 
     \resumeSubheading
-      {Autonomous Navigation and SLAM Deployment for Hexapod Robots}{May 2024 --- Sep. 2025}
-      {Core Developer, Tongji University $\cdot$ Advisor: Dr. Jia Xu}{Lead Developer for Perception}
+      {Autonomous Navigation System for Hexapod Robots}{May 2024 --- Sep. 2025}
+      {Core Developer, Tongji University $\cdot$ Advisor: Dr. Jia Xu}{Perception \textup{\&} Planning Lead}
       \resumeItemListStart
-        \resumeItem{Deployed a real-time visual SLAM system on physical hexapod robots via ROS, mitigating real-world sensor noise and unmodeled dynamics.}
-        \resumeItem{Co-developed a local path planner that integrates high-level spatial perception with low-level rigid body locomotion to achieve closed-loop control.}
-        \resumeItem{Executed hardware-software integration and system debugging to ensure collision-free navigation and reliable pose estimation.}
+        \resumeItem{Deployed and calibrated a real-time visual SLAM system (ORB-SLAM3) on a physical hexapod robot via ROS, overcoming sensor noise, IMU drift, and unmodeled leg-ground contact dynamics that are absent in simulation.}
+        \resumeItem{Co-developed a hierarchical navigation stack: a local path planner bridging high-level SLAM-based global pose estimation with low-level legged locomotion control, achieving closed-loop perception-to-action on real hardware.}
+        \resumeItem{Performed end-to-end hardware-software integration and systematic debugging of the full autonomy pipeline (perception $\rightarrow$ planning $\rightarrow$ control), ensuring collision-free navigation and reliable pose tracking in indoor environments.}
       \resumeItemListEnd
 
     \resumeSubheading
-      {Multi-Agent Autonomous Vehicle Simulation Engine}{Sep. 2024 --- Jan. 2025}
-      {Team Project, Tongji University}{Core Engine Developer}
+      {Electric Bus Fleet Dispatch with Wireless Charging}{Aug. 2024 --- Nov. 2024}
+      {Team Leader, Tongji University $\cdot$ Advisor: Dr. Jia Xu}{Team Leader (3 members)}
       \resumeItemListStart
-        \resumeItem{Engineered a customized multi-agent simulation engine from scratch utilizing C++ and Python to support large-scale AI training.}
-        \resumeItem{Implemented core modules including the integrated path-planning algorithm and collision-detection logic based on object-oriented programming principles.}
-      \resumeItemListEnd
-
-    \resumeSubheading
-      {Optimal Dispatch Strategy for Electric Fleets via DRL and Transformers}{Aug. 2024 --- Nov. 2024}
-      {Team Leader, Tongji University $\cdot$ Advisor: Dr. Jia Xu}{Lead a 3-member team}
-      \resumeItemListStart
-        \resumeItem{Developed an algorithmic framework combining Transformers and Deep Reinforcement Learning (DRL) to handle high-dimensional state-action spaces.}
-        \resumeItem{Formulated energy-efficient routing and charging schedules to optimize sequential decision-making for electric public bus fleets.}
+        \resumeItem{Designed a Transformer-enhanced DRL framework to solve large-scale electric bus fleet dispatch — jointly optimizing multi-vehicle routing and charging schedules under dynamic electricity pricing and time-varying passenger demand.}
+        \resumeItem{Embedded a Transformer as the policy network backbone within the DRL agent, using self-attention to encode high-dimensional sequential states (time-varying demand and multi-vehicle status) and capture long-range temporal dependencies that conventional MLP policies struggle to model.}
+        \resumeItem{Achieved 2nd prize among $\sim$100 participating teams, evaluated on energy consumption and total time cost, outperforming heuristic dispatch baselines under simulated real-world scenarios.}
       \resumeItemListEnd
 
   \resumeSubHeadingListEnd
@@ -159,9 +153,9 @@
 \section{Skills}
  \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
-     \textbf{Programming Skills}{: C, C++, Python, Latex, Markdown, Shell} \\
-     \textbf{Software \& Tools}{: Linux, Git, Pytorch, Tensorflow, OpenCV, ROS/ROS 2} \\
-     \textbf{Language}{: Chinese (native), English (Professional Communication)}
+     \textbf{Languages}{: C, C++, Python, Shell} \\
+     \textbf{Frameworks \& Tools}{: PyTorch, OpenCV, ROS/ROS 2, Gazebo, Linux, Git} \\
+     \textbf{Spoken}{: Chinese (native), English (IELTS 6.5, Professional Communication)}
     }}
  \end{itemize}
 
@@ -170,11 +164,11 @@
 \section{Awards and Honors}
   \resumeSubHeadingListStart
     \resumeProjectHeading
-      {2022-23 Tongji University Scholarship}{Oct. 2023}
+      {2022--23 Tongji University Scholarship}{Oct. 2023}
     \resumeProjectHeading
-      {2023-24 Tongji University Scholarship}{Oct. 2024}
+      {2023--24 Tongji University Scholarship}{Oct. 2024}
     \resumeProjectHeading
-      {Second prize in the National Campus Artificial Intelligence Algorithm Competition}{Nov. 2024}
+      {2nd Prize, National Campus Artificial Intelligence Algorithm Competition}{Nov. 2024}
   \resumeSubHeadingListEnd
 
 
