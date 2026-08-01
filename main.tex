@@ -93,9 +93,12 @@
 \end{center}
 
 
-%-----------EDUCATION-----------
-\section{Education}
+%-----------EDUCATION & APPOINTMENTS-----------
+\section{Education \& Appointments}
   \resumeSubHeadingListStart
+    \resumeSubheading
+      {The Hong Kong University of Science and Technology (Guangzhou)}{Jul. 2026 --- Present}
+      {Research Assistant, PAIRS Lab \textnormal{| Advisor: Prof. Fangqiang Ding}}{Guangzhou, China}
     \resumeSubheading
       {Tongji University}{Sept. 2022 --- Jun. 2026}
       {B.Eng. in Automation \textnormal{| GPA: 4.34/5, Weighted Score: 88.4/100}}{Shanghai, China}
@@ -107,7 +110,7 @@
   \vspace{-2pt}
   \begin{itemize}[leftmargin=0.15in, itemsep=-2pt]
     \small{
-      \item \textbf{Embodied AI \& Robot Learning}: Building learning-based control policies that bridge perception and action, with focus on reinforcement learning, Vision-Language-Action (VLA) models, and World Action Models (WAMs).
+      \item \textbf{Robot Navigation \& Embodied AI}: Learning-based navigation in unknown environments, with a focus on spatial memory and long-horizon decision making under partial observability, spanning reinforcement learning, Vision-Language-Action (VLA) models, and World Action Models (WAMs).
       \item \textbf{Spatial Perception \& State Estimation}: Robust visual SLAM, multi-sensor fusion, and real-time environment understanding for mobile robots in unstructured environments.
     }
   \end{itemize}
@@ -125,7 +128,7 @@
         \resumeItem{Built upon CoRL 2023's GAT-based encoder-decoder framework with a pointer network for viewpoint graph navigation; identified its limitations under partial observability and sparse rewards in unknown environments.}
         \resumeItem{Introduced GraphLSTM to capture temporal dependencies across graph states, enabling the agent to maintain episodic memory under partial observability and improve long-horizon planning consistency.}
         \resumeItem{Extended SAC with an Intrinsic Curiosity Module (ICM), using forward-dynamics prediction error as intrinsic reward to drive exploration and mitigate slow convergence under sparse rewards.}
-        \resumeItem{Ran ablation studies across Maze/Corridor/Office/Dynamic environments in ROS/Gazebo; the full model (GAT+LSTM+ICM) reached an average Success Rate of 0.84 and SPL of 0.66, outperforming the CoRL 2023 baseline and all single-module variants.}
+        \resumeItem{Ablations across Maze/Corridor/Office/Dynamic environments in ROS/Gazebo: the full model (GAT+LSTM+ICM) reached 0.84 average Success Rate and 0.66 SPL, beating the CoRL 2023 baseline and all single-module variants.}
       \resumeItemListEnd
 
     \resumeSubheading
@@ -134,16 +137,16 @@
       \resumeItemListStart
         \resumeItem{Deployed and calibrated a real-time visual SLAM system (ORB-SLAM3) on a physical hexapod robot via ROS, overcoming sensor noise, IMU drift, and unmodeled leg-ground contact dynamics that are absent in simulation.}
         \resumeItem{Co-developed a hierarchical navigation stack: a local path planner bridging high-level SLAM-based global pose estimation with low-level legged locomotion control, achieving closed-loop perception-to-action on real hardware.}
-        \resumeItem{Performed end-to-end hardware-software integration and systematic debugging of the full autonomy pipeline (perception $\rightarrow$ planning $\rightarrow$ control), ensuring collision-free navigation and reliable pose tracking in indoor environments.}
+        \resumeItem{Performed end-to-end hardware-software integration and debugging of the full autonomy pipeline (perception $\rightarrow$ planning $\rightarrow$ control), achieving collision-free navigation and reliable pose tracking indoors.}
       \resumeItemListEnd
 
     \resumeSubheading
       {Electric Bus Fleet Dispatch with Wireless Charging}{Aug. 2024 --- Nov. 2024}
       {Team Leader, Tongji University $\cdot$ Advisor: Dr. Jia Xu}{Team Leader (3 members)}
       \resumeItemListStart
-        \resumeItem{Designed a Transformer-enhanced DRL framework to solve large-scale electric bus fleet dispatch — jointly optimizing multi-vehicle routing and charging schedules under dynamic electricity pricing and time-varying passenger demand.}
-        \resumeItem{Embedded a Transformer as the policy network backbone within the DRL agent, using self-attention to encode high-dimensional sequential states (time-varying demand and multi-vehicle status) and capture long-range temporal dependencies that conventional MLP policies struggle to model.}
-        \resumeItem{Achieved 2nd prize among $\sim$100 participating teams, evaluated on energy consumption and total time cost, outperforming heuristic dispatch baselines under simulated real-world scenarios.}
+        \resumeItem{Designed a Transformer-enhanced DRL framework to solve large-scale electric bus fleet dispatch --- jointly optimizing multi-vehicle routing and charging schedules under dynamic electricity pricing and time-varying passenger demand.}
+        \resumeItem{Used a Transformer as the policy backbone, with self-attention encoding high-dimensional sequential states (demand and multi-vehicle status) to capture long-range temporal dependencies that MLP policies struggle to model.}
+        \resumeItem{Won 2nd prize among $\sim$100 teams, outperforming heuristic dispatch baselines on energy and time cost.}
       \resumeItemListEnd
 
   \resumeSubHeadingListEnd
